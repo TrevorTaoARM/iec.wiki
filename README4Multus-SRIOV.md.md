@@ -11,9 +11,6 @@ It's based on the following open source projects:
 For Broadcom Stingray PS225, please refer:
 https://github.com/CCX-Stingray/Documentation
 
-
-
-
 ## Initial setup
 
 The SRIOV interfaces should be created before using the SRIOV CNI, for example, if the name of one of the Stingray PS225 ethernet NICs in your system is enp8s0f0np0, then you can create the VFs with the command:
@@ -24,11 +21,19 @@ The SRIOV interfaces should be created before using the SRIOV CNI, for example, 
 
 `#echo 16 > /sys/class/net/enp8s0f0np0/device/sriov_numvfs`
 
+For SRIOV CNI with DPDK type drivers, such as vfio-pci, uio_pci_generic, please bind the driver by dpdk-devbind besides creating the VFs, for example:
+`dpdk-devbind.py -b vfio-pci enp12s2`
+The 'enp12s2' is the name of one of VFs of a ethernet NIC.
+
+For more information, please refer the above links in the [introduction](#Introduction).
+
+
 
 ## Other References
-https://builders.intel.com/docs/networkbuilders/adv-network-features-in-kubernetes-app-note.pdf
-https://zshisite.wordpress.com/2018/11/15/kubernetes-multus-sriov-quickstart/
-https://builders.intel.com/docs/networkbuilders/adv-network-features-in-kubernetes-app-note.pdf
+[Advanced Networking Features in
+Kubernetes and Container Bare Metal](https://builders.intel.com/docs/networkbuilders/adv-network-features-in-kubernetes-app-note.pdf)
+[Kubernetes: Multus + SRIOV quickstart](https://zshisite.wordpress.com/2018/11/15/kubernetes-multus-sriov-quickstart/)
+https://builders.intel.com/docs/networkbuilders/adv-network-features-in-kubernetes-app-note.pdf)
 
 
 If you want to [override](https://github.com/ovn-org/ovn-kubernetes/blob/master/docs/config.md)the default values for some config options, then the file available in this repo (etc/ovn_k8s.conf) must be copied to the following locations:
