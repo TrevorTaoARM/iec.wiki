@@ -40,7 +40,7 @@ The Flannel CNI installation file
 1. sriov-crd.yaml
 The SRIOV CNI configuration file for the attached SRIOV interface resource.
 
-Usually users should modify the configMap.yaml and sriov-crd.yaml with their own corresponding networking configuration before doing the installation.
+Usually users should modify the `configMap.yaml` and `sriov-crd.yaml` with their own corresponding networking configuration before doing the installation.
 
 A quick installation script is given as `install.sh`, and the uninstallation could be done by call the `uninstall.sh`.
 
