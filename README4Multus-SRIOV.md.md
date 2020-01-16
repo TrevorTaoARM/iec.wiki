@@ -29,7 +29,7 @@ The SRIOV interfaces should be created before using the SRIOV CNI, for example, 
 
  #echo 16 > /sys/class/net/enp8s0f0np0/device/sriov_numvfs`
 
-
+`#ip link set enp8s0f0np0 up`
 
 If you want to [override](https://github.com/ovn-org/ovn-kubernetes/blob/master/docs/config.md)the default values for some config options, then the file available in this repo (etc/ovn_k8s.conf) must be copied to the following locations:
 
