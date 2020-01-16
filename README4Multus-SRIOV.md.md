@@ -22,10 +22,9 @@ The SRIOV interfaces should be created before using the SRIOV CNI, for example, 
 16
 #echo 16 > /sys/class/net/enp8s0f0np0/device/sriov_numvfs
 ```
-
 For SRIOV CNI with DPDK type drivers, such as vfio-pci, uio_pci_generic, please bind the driver by dpdk-devbind besides creating the VFs, for example:
-`dpdk-devbind.py -b vfio-pci enp12s2`
-The 'enp12s2' is the name of one of VFs of a ethernet NIC.
+```dpdk-devbind.py -b vfio-pci enp12s2```
+The `enp12s2` is the name of one of VFs of a ethernet NIC.
 
 For more information, please refer the above links in the [Introduction](#Introduction).
 
@@ -43,10 +42,13 @@ The SRIOV CNI configuration file for the attached SRIOV interface resource.
 
 A quick installation script is given as `install.sh`, and the uninstallation could be done by call the `uninstall.sh`.
 
-**The "install.sh" should be called after the Kubernetes cluster had been installed but before installing the CNIs.**
+**The `install.sh` should be called after the Kubernetes cluster had been installed but before installing the CNIs.**
 
 2 sample user pods using the SRIOV CNI are given also, please see `pod1.yaml` and `pod2.yaml`.
 
+## Notes
+Current installation files are suitable for K8s version less than 1.6, for that equal to or greater than 1.6, some modifications to the installation files should be done, which would adapt to the K8s api changes for newer versions.
+We would try to give a sample installation file for k8s 1.6 or above in the future, but it had not tested now.
 
 ## Other References
 [Advanced Networking Features in
