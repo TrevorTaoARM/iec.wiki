@@ -5,8 +5,8 @@ This commit provides Kubernetes networking support for Multus with SRIOV CNI sup
 
 It's based on the following open source projects:
 1. [Multus](https://github.com/intel/multus-cni)
-2. [SRIOV Device Plugin](https://github.com/intel/sriov-network-device-plugin)
-3. [SRIOV CNI](https://github.com/intel/sriov-cni)
+1. [SRIOV Device Plugin](https://github.com/intel/sriov-network-device-plugin)
+1. [SRIOV CNI](https://github.com/intel/sriov-cni)
 
 For Broadcom Stingray PS225, please refer:
 https://github.com/CCX-Stingray/Documentation
@@ -23,13 +23,13 @@ https://builders.intel.com/docs/networkbuilders/adv-network-features-in-kubernet
 
 The SRIOV interfaces should be created before using the SRIOV CNI, for example, if the name of one of the Stingray PS225 ethernet NICs in your system is enp8s0f0np0, then you can create the VFs with the command:
 
-`#ip link set enp8s0f0np0 up
-
- #cat /sys/class/net/enp8s0f0np0/device/sriov_totalvfs
-
+`#ip link set enp8s0f0np0 up\
+ #cat /sys/class/net/enp8s0f0np0/device/sriov_totalvfs\
  #echo 16 > /sys/class/net/enp8s0f0np0/device/sriov_numvfs`
 
 `#ip link set enp8s0f0np0 up`
+`#cat /sys/class/net/enp8s0f0np0/device/sriov_totalvfs`
+`#echo 16 > /sys/class/net/enp8s0f0np0/device/sriov_numvfs`
 
 If you want to [override](https://github.com/ovn-org/ovn-kubernetes/blob/master/docs/config.md)the default values for some config options, then the file available in this repo (etc/ovn_k8s.conf) must be copied to the following locations:
 
