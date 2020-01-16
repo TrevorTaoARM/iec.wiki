@@ -22,6 +22,7 @@ https://builders.intel.com/docs/networkbuilders/adv-network-features-in-kubernet
 Initial setup
 
 The SRIOV interfaces should be created before using the SRIOV CNI, for example, if the name of one of the Stingray PS225 ethernet NICs in your system is enp8s0f0np0, then you can create the VFs with the command:
+
 `#ip link set enp8s0f0np0 up
  #cat /sys/class/net/enp8s0f0np0/device/sriov_totalvfs
  #echo 16 > /sys/class/net/enp8s0f0np0/device/sriov_numvfs
