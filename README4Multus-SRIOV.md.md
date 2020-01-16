@@ -1,7 +1,9 @@
-# Multus/SRIOV CNI Support on Broadcom SmartNIC Stingray PS225
+# Multus/SRIOV CNI&Device Plugin Support for IEC
 
 ## Introduction
-This commit provides Kubernetes networking support for Multus with SRIOV CNI support on arm64 and amd64, especially for Broadcom smartNIC Stingray PS225. It's based on the following open source projects:
+This commit provides Kubernetes networking support for Multus with SRIOV CNI support both on arm64 and amd64. A special configuration file for Broadcom smartNIC Stingray PS225 is provided as an example. So it could be used as a sample container networking support for Stingray PS225.
+
+It's based on the following open source projects:
 1. 
 
 
