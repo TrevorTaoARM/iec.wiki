@@ -9,8 +9,8 @@ The work here is based on the following open source projects:
 1. [SRIOV Device Plugin](https://github.com/intel/sriov-network-device-plugin)
 1. [SRIOV CNI](https://github.com/intel/sriov-cni)
 
-For Broadcom Stingray PS225, please refer:
-https://github.com/CCX-Stingray/Documentation
+For Broadcom Stingray PS225, please refer its [documents](https://github.com/CCX-Stingray/Documentation).
+
 
 ## Initial setup
 
