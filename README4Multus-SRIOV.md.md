@@ -13,25 +13,23 @@ https://github.com/CCX-Stingray/Documentation
 
 
 
-https://builders.intel.com/docs/networkbuilders/adv-network-features-in-kubernetes-app-note.pdf
-
-https://zshisite.wordpress.com/2018/11/15/kubernetes-multus-sriov-quickstart/
-
-https://builders.intel.com/docs/networkbuilders/adv-network-features-in-kubernetes-app-note.pdf
 
 ## Initial setup
 
 The SRIOV interfaces should be created before using the SRIOV CNI, for example, if the name of one of the Stingray PS225 ethernet NICs in your system is enp8s0f0np0, then you can create the VFs with the command:
-
-`#ip link set enp8s0f0np0 up\
- #cat /sys/class/net/enp8s0f0np0/device/sriov_totalvfs\
- #echo 16 > /sys/class/net/enp8s0f0np0/device/sriov_numvfs`
 
 `#ip link set enp8s0f0np0 up`
 
 `#cat /sys/class/net/enp8s0f0np0/device/sriov_totalvfs`
 
 `#echo 16 > /sys/class/net/enp8s0f0np0/device/sriov_numvfs`
+
+
+## Other References
+https://builders.intel.com/docs/networkbuilders/adv-network-features-in-kubernetes-app-note.pdf
+https://zshisite.wordpress.com/2018/11/15/kubernetes-multus-sriov-quickstart/
+https://builders.intel.com/docs/networkbuilders/adv-network-features-in-kubernetes-app-note.pdf
+
 
 If you want to [override](https://github.com/ovn-org/ovn-kubernetes/blob/master/docs/config.md)the default values for some config options, then the file available in this repo (etc/ovn_k8s.conf) must be copied to the following locations:
 
