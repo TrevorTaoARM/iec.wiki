@@ -27,12 +27,6 @@ The SRIOV interfaces should be created before using the SRIOV CNI, for example, 
 
  #cat /sys/class/net/enp8s0f0np0/device/sriov_totalvfs
 
- #echo 16 > /sys/class/net/enp8s0f0np0/device/sriov_numvfs
- `
-`#ip link set enp8s0f0np0 up
-
- #cat /sys/class/net/enp8s0f0np0/device/sriov_totalvfs
-
  #echo 16 > /sys/class/net/enp8s0f0np0/device/sriov_numvfs`
 
 
