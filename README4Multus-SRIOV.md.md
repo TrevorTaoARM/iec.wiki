@@ -53,7 +53,7 @@ A quick installation script is given as `install.sh`, and the uninstallation cou
 Current installation files are suitable for K8s version less than 1.6, for that equal to or greater than 1.6, some modifications to the installation files should be done, which would adapt to the K8s api changes for newer versions.
 We would try to give a sample installation file for k8s 1.6 or above in the future, but it had not tested now.
 
-The command `kubectl get node $(hostname) -o json | jq '.status.allocatable'` can be used check whether the allocated resources are available to use or not.
+The command `kubectl get node $(hostname) -o json | jq '.status.allocatable'` can be used to check whether the allocated resources are available to use or not.
 
 ## Other References
 [Advanced Networking Features in
