@@ -2,7 +2,8 @@
 
 ## Introduction
 This commit provides Kubernetes networking support for Multus with SRIOV CNI support both on arm64 and amd64. A special configuration file for Broadcom smartNIC Stingray PS225 is provided as an example. So it can not only be used as a sample container networking support for Stingray PS225 with its sriov interfaces, but also a generic SRIOV support for various ethernet NICs.
-Here we would like to provide 2 types normal CNIs beside the SRIOV-CNI by Multus, which are [Flannel](https://coreos.com/flannel/docs/latest/kubernetes.html), and [Calico](https://docs.projectcalico.org/v3.11/introduction/).
+Here we would like to provide 2 types legacy CNIs besides the SRIOV-CNI by Multus, which are [Flannel](https://coreos.com/flannel/docs/latest/kubernetes.html), and [Calico](https://docs.projectcalico.org/v3.11/introduction/).
+They would be provided as the default CNIs for any pods without explicit annotations.
 
 The work here is based on the following open source projects:
 1. [Multus](https://github.com/intel/multus-cni)
@@ -46,11 +47,13 @@ A quick installation script is given as `install.sh`, and the uninstallation cou
 
 **The `install.sh` should be called after the Kubernetes cluster had been installed but before installing the CNIs.**
 
-2 sample user pods using the SRIOV CNI are given also, please see `pod1.yaml` and `pod2.yaml`.
+2 sample user pods yaml files using the SRIOV CNI are given also, please see `pod1.yaml` and `pod2.yaml` in the directory.
 
 ## Notes
 Current installation files are suitable for K8s version less than 1.6, for that equal to or greater than 1.6, some modifications to the installation files should be done, which would adapt to the K8s api changes for newer versions.
 We would try to give a sample installation file for k8s 1.6 or above in the future, but it had not tested now.
+
+The command `kubectl get node $(hostname) -o json | jq '.status.allocatable'` can be used check whether the allocated resources are available to use or not.
 
 ## Other References
 [Advanced Networking Features in
