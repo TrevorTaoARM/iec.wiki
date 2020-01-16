@@ -1,7 +1,7 @@
 # Multus/SRIOV CNI&Device Plugin Support for IEC
 
 ## Introduction
-This commit provides Kubernetes networking support for Multus with SRIOV CNI support both on arm64 and amd64. A special configuration file for Broadcom smartNIC Stingray PS225 is provided as an example. So it could not only be used as a sample container networking support for Stingray PS225, but also a generic SRIOV support for various ethernet NICs.
+This commit provides Kubernetes networking support for Multus with SRIOV CNI support both on arm64 and amd64. A special configuration file for Broadcom smartNIC Stingray PS225 is provided as an example. So it can not only be used as a sample container networking support for Stingray PS225 with its sriov interfaces, but also a generic SRIOV support for various ethernet NICs.
 Here we would like to provide 2 types normal CNIs beside the SRIOV-CNI by Multus, which are [Flannel](https://coreos.com/flannel/docs/latest/kubernetes.html), and [Calico](https://docs.projectcalico.org/v3.11/introduction/).
 
 The work here is based on the following open source projects:
