@@ -25,13 +25,14 @@ For SRIOV CNI with DPDK type drivers, such as vfio-pci, uio_pci_generic, please 
 `dpdk-devbind.py -b vfio-pci enp12s2`
 The 'enp12s2' is the name of one of VFs of a ethernet NIC.
 
-For more information, please refer the above links in the [introduction](#Introduction).
+For more information, please refer the above links in the [Introduction](#Introduction).
 
 
 
 ## Other References
 [Advanced Networking Features in
 Kubernetes and Container Bare Metal](https://builders.intel.com/docs/networkbuilders/adv-network-features-in-kubernetes-app-note.pdf)
+
 [Kubernetes: Multus + SRIOV quickstart](https://zshisite.wordpress.com/2018/11/15/kubernetes-multus-sriov-quickstart/)
 https://builders.intel.com/docs/networkbuilders/adv-network-features-in-kubernetes-app-note.pdf)
 
