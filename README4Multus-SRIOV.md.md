@@ -2,8 +2,9 @@
 
 ## Introduction
 This commit provides Kubernetes networking support for Multus with SRIOV CNI support both on arm64 and amd64. A special configuration file for Broadcom smartNIC Stingray PS225 is provided as an example. So it could not only be used as a sample container networking support for Stingray PS225, but also a generic SRIOV support for various ethernet NICs.
+Here we would like to provide 2 types normal CNIs beside the SRIOV-CNI by Multus, which are [Flannel](https://coreos.com/flannel/docs/latest/kubernetes.html), and [Calico](https://docs.projectcalico.org/v3.11/introduction/).
 
-It's based on the following open source projects:
+The work here is based on the following open source projects:
 1. [Multus](https://github.com/intel/multus-cni)
 1. [SRIOV Device Plugin](https://github.com/intel/sriov-network-device-plugin)
 1. [SRIOV CNI](https://github.com/intel/sriov-cni)
@@ -13,11 +14,12 @@ https://github.com/CCX-Stingray/Documentation
 
 ## Initial setup
 
-The SRIOV interfaces should be created before using the SRIOV CNI, for example, if the name of one of the Stingray PS225 ethernet NICs in your system is enp8s0f0np0, then you can create the VFs with the command:
+The SRIOV interfaces should be created before using the SRIOV CNI, for example, if the PF name of one of the Stingray PS225 ethernet NICs in your system is enp8s0f0np0, then you can lookup the maximum supported number of VFs under the PF and create the VFs with the command:
 
 ```
 #ip link set enp8s0f0np0 up
 #cat /sys/class/net/enp8s0f0np0/device/sriov_totalvfs
+16
 #echo 16 > /sys/class/net/enp8s0f0np0/device/sriov_numvfs
 ```
 
@@ -27,6 +29,23 @@ The 'enp12s2' is the name of one of VFs of a ethernet NIC.
 
 For more information, please refer the above links in the [Introduction](#Introduction).
 
+##Installation
+
+There are 4 yaml files give:
+1. configMap.yaml:
+The resource list configuration file for SRIOV device plugin
+1. multus-sriov-flannel-daemonsets.yaml
+The Multus, SRIOV device plugin&CNI configuration file
+1. flannel-daemonset.yml
+The Flannel CNI installation file
+1. sriov-crd.yaml
+The SRIOV CNI configuration file for the attached SRIOV interface resource.
+
+A quick installation script is given as "install.sh", and the uninstallation could be done by call the "uninstall.sh".
+
+**The "install.sh" should be called after the Kubernetes cluster had been installed but before installing the CNIs.**
+
+2 sample user pods using the SRIOV CNI are given also, please see "pod1.yaml" and "pod2.yaml".
 
 
 ## Other References
