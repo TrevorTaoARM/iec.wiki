@@ -41,7 +41,7 @@ The Flannel CNI installation file
 1. sriov-crd.yaml
 The SRIOV CNI configuration file for the attached SRIOV interface resource.
 
-A quick installation script is given as "install.sh", and the uninstallation could be done by call the "uninstall.sh".
+A quick installation script is given as `install.sh`, and the uninstallation could be done by call the "uninstall.sh".
 
 **The "install.sh" should be called after the Kubernetes cluster had been installed but before installing the CNIs.**
 
